@@ -1229,3 +1229,262 @@ img {
     }
 
 }
+
+
+/* =========================================
+   ADVANCED RESPONSIVE OPTIMIZATION
+   Mobile | Tablet | Desktop | Ultrawide
+   ========================================= */
+
+/* GLOBAL LAYOUT SAFETY */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 0;
+}
+
+img,
+svg,
+video {
+    max-width: 100%;
+}
+
+.hero-content,
+.hero-visual,
+.about-content,
+.about-details,
+.project-content,
+.skill-card,
+.project-card,
+.service-card,
+.workflow-card,
+.contact-card,
+.analytics-card {
+    min-width: 0;
+}
+
+h1,
+h2,
+h3,
+p,
+.contact-card {
+    overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE CONTENT WIDTH */
+
+.section,
+.hero,
+.navbar {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 64px);
+}
+
+/* LARGE DESKTOP AND ULTRAWIDE */
+
+@media (min-width: 1600px) {
+
+    .section,
+    .hero,
+    .navbar {
+        max-width: 1440px;
+    }
+
+    .hero {
+        gap: 80px;
+    }
+
+}
+
+/* DESKTOP GRID LAYOUT */
+
+@media (min-width: 1025px) {
+
+    .skills-grid,
+    .services-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .projects-grid,
+    .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .workflow-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+}
+
+/* TABLET OPTIMIZATION */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .hero,
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-visual {
+        width: 100%;
+        max-width: 600px;
+        margin-inline: auto;
+    }
+
+    .skills-grid,
+    .services-grid,
+    .projects-grid,
+    .workflow-grid,
+    .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 768px) {
+
+    .hero,
+    .about-grid,
+    .skills-grid,
+    .services-grid,
+    .projects-grid,
+    .workflow-grid,
+    .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero {
+        gap: 32px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-visual {
+        width: 100%;
+        max-width: 480px;
+        margin-inline: auto;
+    }
+
+    .project-card,
+    .skill-card,
+    .service-card,
+    .contact-card,
+    .workflow-card {
+        width: 100%;
+    }
+
+    .project-image img {
+        display: block;
+        width: 100%;
+        object-fit: contain;
+    }
+
+    .nav-links.active {
+        max-height: calc(100dvh - 80px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .footer {
+        text-align: center;
+    }
+
+}
+
+/* SMALL SMARTPHONES */
+
+@media (max-width: 480px) {
+
+    .section,
+    .hero,
+    .navbar {
+        padding-inline: 16px;
+    }
+
+    .section {
+        padding-top: 56px;
+        padding-bottom: 56px;
+    }
+
+    .skill-card,
+    .service-card,
+    .workflow-card,
+    .contact-card,
+    .analytics-card {
+        padding: 20px;
+    }
+
+    .project-content {
+        padding: 20px;
+    }
+
+    .tech-tags,
+    .project-metrics {
+        flex-wrap: wrap;
+    }
+
+    .contact-action {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+}
+
+/* TOUCHSCREEN INTERACTION */
+
+@media (pointer: coarse) {
+
+    .menu-toggle,
+    .nav-links a,
+    .project-link,
+    .contact-action,
+    .back-to-top {
+        min-height: 44px;
+    }
+
+    .project-link,
+    .contact-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+}
+
+/* MOBILE LANDSCAPE */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .hero {
+        min-height: auto;
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+
+}
+
+/* KEYBOARD ACCESS TO ANIMATED CONTENT */
+
+.reveal:focus-within {
+    opacity: 1;
+    transform: none;
+}
+
